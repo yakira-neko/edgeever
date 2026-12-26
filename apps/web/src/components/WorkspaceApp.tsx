@@ -1042,16 +1042,9 @@ export const WorkspaceApp = ({
             }
             notebooks={queries.notebooks}
             selectedNotebookId={selection.selectedNotebookId}
-            userId={user?.id ?? null}
             onClose={() => setMobileNotebookPickerOpen(false)}
             onSelectAll={nav.handleSelectAllMemos}
             onSelect={nav.handleSelectNotebook}
-            onCreateNotebook={mutations.handleCreateNotebook}
-            onRenameNotebook={mutations.handleRenameNotebook}
-            onImportMarkdown={(notebookId) => runtime.noteImport.open("markdown", notebookId)}
-            onEditNotebookAppearance={setAppearanceNotebook}
-            onToggleAllNotes={mutations.handleToggleAllNotes}
-            onDeleteNotebook={mutations.handleDeleteNotebook}
           />
         )}
       </div>

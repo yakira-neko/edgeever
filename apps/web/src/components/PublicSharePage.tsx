@@ -30,7 +30,6 @@ import {
   type ShareBodyAccess,
   getMemoDisplayTitle,
 } from "@edgeever/shared";
-import { publicShareMarkdown } from "@edgeever/shared/public-share-markdown";
 import { resolveSupportedLocale, type SupportedLocale } from "@edgeever/shared/i18n/locales";
 import { activateHeadingAnchorClick } from "@/lib/editor-heading-anchor";
 import { applyEditorBodyFontPreference } from "@/lib/editor-body-font";
@@ -282,13 +281,12 @@ export const PublicSharePasswordForm = ({
   );
 };
 
-export const PublicSharePage = ({ rawContent = false }: { rawContent?: boolean } = {}) => {
+export const PublicSharePage = () => {
   const { t } = useTranslation();
   const { token: routeToken = "" } = useParams();
-  // `.md` and `/raw` are raw-content aliases. Neither suffix is part of the share token.
-  const markdownSuffix = routeToken.endsWith(".md");
-  const token = markdownSuffix ? routeToken.slice(0, -3) : routeToken;
-  const showRawContent = rawContent || markdownSuffix;
+  // The dev server answers `/share/<token>.md` itself. If the app shell still
+  // loads that address, the suffix is not part of the share token.
+  const token = routeToken.endsWith(".md") ? routeToken.slice(0, -3) : routeToken;
   const shareQuery = useQuery({
     queryKey: ["public-share", token],
     queryFn: () => api.getPublicMemoShare(token),
@@ -342,14 +340,6 @@ export const PublicSharePage = ({ rawContent = false }: { rawContent?: boolean }
           <h1 className="mt-4 text-xl font-semibold text-slate-900">{t(expired ? "sharing.publicExpired" : "sharing.publicUnavailable")}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-500">{t(expired ? "sharing.publicExpiredHint" : "sharing.publicUnavailableHint")}</p>
         </section>
-      </main>
-    );
-  }
-
-  if (showRawContent) {
-    return (
-      <main className="min-h-[100dvh] bg-white">
-        <pre className="m-2 whitespace-pre-wrap break-words font-mono text-sm leading-6 text-slate-900">{publicShareMarkdown(share.title, share.contentMarkdown)}</pre>
       </main>
     );
   }
